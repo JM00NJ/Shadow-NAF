@@ -1,0 +1,22 @@
+# Compiled binaries and build objects
+/sfs_trail
+/sfs_hybrid
+*.o
+*.a
+
+# External dependencies (fetched via scripts/setup_cadical.sh)
+third_party/
+
+# Lean 4 build cache
+lean/.lake/
+
+# Temporary trail outputs (keep tracked verified trails)
+*.trail
+!trails/*.trail
+
+# OS and editor clutter
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
