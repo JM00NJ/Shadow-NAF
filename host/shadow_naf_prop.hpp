@@ -794,7 +794,7 @@ public:
     std::vector<uint8_t>                       cpl_fired_cnt;
     std::vector<std::pair<uint32_t, uint32_t>> cpl_cnt_trail; // (gid, level)
 
-    // CPL gecici tamponlari (sifir ic-dongu tahsisi)
+    // CPL temporary buffers (zero inner-loop allocation)
     std::vector<uint64_t> cpl_rem_buf;
     std::array<std::vector<uint32_t>, 4> cpl_certs;
     std::vector<uint32_t> cpl_cert_comb;
@@ -1064,7 +1064,7 @@ public:
                     }
                     std::sort(cpl_lits_buf.begin(), cpl_lits_buf.end());
                     cpl_lits_buf.erase(std::unique(cpl_lits_buf.begin(), cpl_lits_buf.end()), cpl_lits_buf.end());
-                    if (cpl_lits_buf.size() > 32u) continue; // Yaprak cirpinmasini (280+ lit) kes!
+                    if (cpl_lits_buf.size() > 32u) continue; // Cut leaf thrashing (280+ lit)
 
                     bool fired_any = false;
                     for (uint8_t o = 0; o < cr.n_out; ++o) {
@@ -1261,7 +1261,7 @@ inline void self_test_shadow_naf_prop(const AffineGateTables& tbl) {
             {LinRef::var(x), LinRef::var(y), LinRef::var(z), LinRef::var(m)}};
         G.add_gate(gm);
         G.add_unary_bit(u1, LinRef::var(x)); // +1 -> x=0
-        G.add_unary_bit(u2, LinRef::var(y)); // +1 -> y=0 (x^y=0 tetikleyici!)
+        G.add_unary_bit(u2, LinRef::var(y)); // +1 -> y=0 (x^y=0 trigger!)
         G.add_unary_bit(u3, LinRef::var(m)); // -1 -> m=1 (x^m=1 != 0 -> CONFLICT!)
         G.finalize();
 
